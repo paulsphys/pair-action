@@ -53,7 +53,7 @@ def avg_V_matrix(r,pot_f):
         N = len(r)
         Vb = np.zeros((N, N))
         for a in range(N):
-            Vb[a, a] = Aziz_potential(r[a])
+            Vb[a, a] = pot_f(r[a])
             for b in range(a+1, N):
                 Vb[a, b] = Vb[b, a] = integrate.quad(pot_f, r[a], r[b])[0] / (r[b] - r[a])
         _vbar_cache[key] = Vb
