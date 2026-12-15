@@ -32,10 +32,10 @@ suffix = parsed_args["suffix"]
 lam_rel = 2*lam
 
 #Specify the potential function 
-pot_f = potential.aziz_1995
+pot_f = potential.aziz_1979
 
 rs = np.arange(0.5, 5.0, 0.001)
-r_min = rs[np.argmax(np.array([tau*Aziz_potential(x) for x in rs]) < 30)]
+r_min = rs[np.argmax(np.array([tau*pot_f(x) for x in rs]) < 30)]
 if parsed_args["box"] is not None:
     box = np.array(parsed_args["box"])
     assert len(box) == dim, "--box needs one side length per dimension"
